@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hasil Blindbox</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ANIMASI TEXT MASUK HALUS */
+.kataAnim{
+animation: kataFade 1s ease forwards;
+opacity:0;
+}
+
+@keyframes kataFade{
+0%{
+opacity:0;
+transform:translateY(20px) scale(0.95);
+}
+100%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+#kataLucu{
+font-size:18px;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container resultAnim">
+
+<p id="kataLucu" class="kataAnim"></p>
+
+<button onclick="ulang()">Buka Lagi</button>
+
+</div>
+
+<script>
+
+const kata = [
+
+"Blindbox aku kasih ke kamu ya. Daripada chat dosen cuma dibaca doang… at least ini kalau kamu pencet, dia respon.",
+
+"Ini blindbox aku kasih ke kamu ya. Dia kecil, lucu, dan siap dipencet… beda sama dosen pembimbing kamu.",
+
+"Aku kasih blindbox ini biar kamu ada pelampiasan selain update status 'capek revisi'. Pencet dia, jangan pencet keyboard nanti errornya makin banyak.",
+
+"Blindbox ini aku pilih khusus buat kamu. Dia tahan banting… beda sama mental kamu pas liat file kodingan merah.",
+
+"Ini blindbox buat kamu. Kalau hidup tiba-tiba error 404: semangat not found, pencet ini dulu.",
+
+"Ini blindbox ya. Kalau revisi balik lagi kayak mantan, pencet ini sambil tarik napas.",
+
+"Blindbox ini temen baru kamu. Dia nggak nanya 'skripsi udah sampe mana?' jadi aman.",
+
+"Ini blindbox buat nemenin kamu skripsian. Dia nggak bisa bantu ngerjain, tapi bisa nemenin kamu drama tiap buka laptop.",
+
+"Aku kasih blindbox ini buat kamu. Kalau hidup lagi nge-lag, kodingan nge-bug, pembimbing slow respon… pencet ini dulu biar nggak nge-hang."
+
+];
+
+const el = document.getElementById("kataLucu");
+
+if(el){
+el.innerText = kata[Math.floor(Math.random()*kata.length)];
+}
+
+function ulang(){
+window.location.href="welcome.html";
+}
+
+</script>
+
+</body>
+</html>

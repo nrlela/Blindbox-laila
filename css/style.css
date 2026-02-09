@@ -1,0 +1,235 @@
+/* ===== BODY ===== */
+
+body{
+font-family:'Fredoka', sans-serif;
+letter-spacing:0.3px;
+background:linear-gradient(135deg,#ffd6e7,#ffeaf4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+
+width:90%;
+max-width:380px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+animation:fadeIn 0.6s ease;
+}
+
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== INPUT ===== */
+
+input{
+padding:12px;
+width:80%;
+margin-top:15px;
+border-radius:10px;
+border:1px solid #eee;
+}
+
+/* ===== BUTTON ===== */
+
+button{
+font-family:'Fredoka', sans-serif;
+font-weight:600;
+padding:12px 25px;
+margin-top:20px;
+border:none;
+background:linear-gradient(45deg,hotpink,#ff69b4);
+color:white;
+border-radius:12px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* ===== GRID AESTHETIC ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3, 150px);
+justify-content:center;
+gap:25px;
+margin-top:30px;
+}
+
+/* ===== CARD FLUFFY ===== */
+
+.box{
+font-family:'Fredoka', sans-serif;
+font-weight:600;
+
+width:150px;
+height:150px;
+
+border-radius:28px;
+cursor:pointer;
+transition:transform 0.25s ease, box-shadow 0.25s ease;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(160deg,#ff8fc7,#ff5fa8);
+
+box-shadow:
+0 8px 20px rgba(255,105,180,0.35),
+inset 0 2px 8px rgba(255,255,255,0.3);
+
+position:relative;
+overflow:hidden;
+}
+
+.box:hover{
+transform:translateY(-6px) scale(1.04);
+}
+
+/* LINGKARAN SOFT */
+
+.box::before{
+content:"";
+position:absolute;
+width:110px;
+height:110px;
+background:radial-gradient(
+circle,
+rgba(255,255,255,0.45) 0%,
+rgba(255,255,255,0.2) 60%,
+rgba(255,255,255,0.05) 100%
+);
+border-radius:50%;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+filter:blur(4px);
+z-index:1;
+}
+
+/* IMAGE */
+
+.box img{
+width:75px;
+height:75px;
+object-fit:contain;
+margin-bottom:6px;
+z-index:2;
+
+transition:transform 0.3s ease, filter 0.3s ease;
+
+filter:
+drop-shadow(0 6px 8px rgba(0,0,0,0.15))
+drop-shadow(0 2px 4px rgba(255,255,255,0.4));
+}
+
+.box:hover img{
+transform:scale(1.08);
+}
+
+/* TEXT */
+
+.box p{
+font-size:13px;
+margin:0;
+z-index:2;
+}
+
+
+/* ===== RESULT POP ===== */
+
+.resultAnim{
+animation:resultPop 0.7s ease;
+}
+
+@keyframes resultPop{
+0%{transform:scale(0.7); opacity:0;}
+100%{transform:scale(1); opacity:1;}
+}
+
+/* ===== SHAKE ===== */
+
+.shake{
+animation:shakeBox 0.6s ease;
+}
+
+@keyframes shakeBox{
+0%{transform:translateX(0);}
+20%{transform:translateX(-8px);}
+40%{transform:translateX(8px);}
+60%{transform:translateX(-6px);}
+80%{transform:translateX(6px);}
+100%{transform:translateX(0);}
+}
+
+/* ===== FULL SCREEN BURST ===== */
+
+.burstOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+pointer-events:none;
+z-index:9999;
+transition:0.4s;
+}
+
+.fullPink{
+background:#ff4fa3;
+}
+
+.burstParticle{
+position:absolute;
+width:16px;
+height:16px;
+background:#ff4fa3;
+border-radius:50%;
+animation:burstFly 1s ease forwards;
+}
+
+@keyframes burstFly{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:
+translate(
+calc((var(--x) - 0.5) * 200vw),
+calc((var(--y) - 0.5) * 200vh)
+)
+scale(0.3);
+opacity:0;
+}
+}
+
+/* ===== TEXT ===== */
+
+h1{
+font-weight:600;
+letter-spacing:1px;
+}
+
+p{
+font-weight:400;
+margin:5px 0 0 0;
+font-size:14px;
+}

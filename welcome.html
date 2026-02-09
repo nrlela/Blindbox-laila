@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Welcome Blindbox</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<body>
+
+<div class="container">
+
+<h1 id="haloText"></h1>
+
+<p>
+Silahkan klik blindbox dari  
+<b>Laila Syantik 💖</b>
+</p>
+
+<div class="grid">
+
+<div class="box" onclick="pilihBox('Peach Star')">
+<img src="assets/images/peach.png">
+<p>Peach Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Carrot Star')">
+<img src="assets/images/carrot.png">
+<p>Carrot Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Grape Star')">
+<img src="assets/images/grape.png">
+<p>Grape Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Lolipop Star')">
+<img src="assets/images/lolipop.png">
+<p>Lolipop Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Strawberry Star')">
+<img src="assets/images/strawberry.png">
+<p>Strawberry Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Purple Star')">
+<img src="assets/images/purple.png">
+<p>Purple Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Yellow Star')">
+<img src="assets/images/yellow.png">
+<p>Yellow Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('Pink Star')">
+<img src="assets/images/pink.png">
+<p>Pink Star</p>
+</div>
+
+<div class="box" onclick="pilihBox('SECRET')">
+<img src="assets/images/secret.png">
+<p>Secret</p>
+</div>
+
+</div>
+
+
+</div>
+
+<script>
+
+const nama = localStorage.getItem("namaUser") || "Kamu";
+document.getElementById("haloText").innerText =
+"Halo, " + nama + " 💕";
+
+function pilihBox(box){
+
+localStorage.setItem("blindbox", box);
+
+const target = event.target;
+
+// STEP 1 SHAKE
+target.classList.add("shake");
+
+// STEP 2 setelah shake → explosion
+setTimeout(()=>{
+
+// overlay
+const overlay = document.createElement("div");
+overlay.classList.add("burstOverlay");
+document.body.appendChild(overlay);
+
+// partikel
+for(let i=0;i<150;i++){
+const p = document.createElement("span");
+p.classList.add("burstParticle");
+
+p.style.left = Math.random()*100 + "vw";
+p.style.top = Math.random()*100 + "vh";
+
+p.style.setProperty("--x", Math.random());
+p.style.setProperty("--y", Math.random());
+
+overlay.appendChild(p);
+}
+
+// STEP 3 layar pink full
+setTimeout(()=>{
+overlay.classList.add("fullPink");
+},300);
+
+// STEP 4 pindah page
+setTimeout(()=>{
+window.location.href="result.html";
+},900);
+
+},600);
+
+}
+
+</script>
+
+</body>
+</html>

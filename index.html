@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Blindbox Laila</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Blindbox Laila 💖</h1>
+
+    <input type="text" id="namaInput" placeholder="Masukkan nama kamu...">
+
+    <button onclick="masuk()">Masuk</button>
+</div>
+
+<script>
+function masuk(){
+    const nama = document.getElementById("namaInput").value;
+
+    if(nama === ""){
+        alert("Isi nama dulu ya 💕");
+        return;
+    }
+
+    localStorage.setItem("namaUser", nama);
+    window.location.href = "welcome.html";
+}
+</script>
+
+</body>
+</html>
